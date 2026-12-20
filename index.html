@@ -67,6 +67,8 @@ button{font:inherit;border:0;border-radius:12px;padding:14px 18px;cursor:pointer
 .hist td{padding:8px 4px;border-bottom:1px solid var(--line)}
 .hist td:last-child{text-align:right;font-weight:600}
 .small{font-size:13px}
+.aviso{background:#fff7e0;border:1px solid #e8c76a;color:#5a4300;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:13px;line-height:1.45}
+.fuentes a{color:var(--pri)}.fuentes li{margin:6px 0}
 .fig{margin:10px 0 4px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
 .fig svg{display:block;width:100%;height:auto;max-height:260px}
 .fig.sign{max-width:170px;margin:10px auto 4px;border:0;background:transparent}
@@ -118,8 +120,9 @@ function isRight(q,ans){ans=(ans||[]).slice().sort();return ans.length===q.c.len
 function home(){
   nav.hidden=true;hdr.textContent='';
   const h=store.h, best=h.reduce((m,x)=>Math.max(m,x.s),0), passed=h.filter(x=>x.s===MAX).length;
-  let html=`<div class="card"><h2>Practica tu examen teórico</h2>
-  <p class="muted">Mismo formato que el examen municipal clase B de CONASET.</p>
+  let html=`<div class="aviso" role="note"><b>Aviso:</b> esta es una aplicación independiente de práctica. <b>No representa al Gobierno de Chile, a CONASET, al Ministerio de Transportes ni a ninguna municipalidad</b>, y no está afiliada a ellos. Para trámites e información oficial, consulta las fuentes oficiales al final de esta pantalla.</div>
+  <div class="card"><h2>Practica tu examen teórico</h2>
+  <p class="muted">Mismo formato que el examen teórico municipal clase B (35 preguntas, según CONASET).</p>
   <div class="facts"><div class="fact"><b>${N_TOTAL}</b><span>preguntas</span></div><div class="fact"><b>${MAX}</b><span>puntos</span></div><div class="fact"><b>100%</b><span>para aprobar</span></div></div>
   <p class="small muted">${N_DOBLE} preguntas valen doble (marcadas con ★). En el examen real se aprueba con 33 puntos; aquí te exigimos ${MAX} de ${MAX} para que llegues seguro. Si no logras el 100%, debes repetir el test.</p>
   ${store.cur?`<button class="btn" id="cont">Continuar test en curso</button><p></p><button class="btn2" style="width:100%" id="go">Empezar uno nuevo</button>`:`<button class="btn" id="go">Comenzar test</button>`}
@@ -132,7 +135,15 @@ function home(){
   <p class="small muted">Texto oficial de la Ley N° 18.290 (DFL 1 de 2009), desde la Biblioteca del Congreso Nacional. Versión del ${LEY.ver}.</p>
   <a class="btn" style="display:block;text-align:center;text-decoration:none;padding:14px 18px;border-radius:12px" href="${LEY.pdf}" target="_blank" rel="noopener">Descargar PDF</a>
   <p class="small" style="text-align:center;margin-top:10px"><a href="${LEY.web}" target="_blank" rel="noopener" style="color:var(--pri)">Ver en la BCN (siempre la última versión)</a></p></div>`;
-  html+=`<p class="small muted" style="text-align:center">Banco de ${Q.length} preguntas basado en el cuestionario oficial clase B (Municipalidad de Puente Alto).</p><footer style="text-align:center;font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:18px;padding-top:14px">Creado por <b style="color:var(--ink)">Christian Muñoz</b></footer>`;
+  html+=`<div class="card fuentes"><h2 style="font-size:18px">🔗 Fuentes oficiales</h2>
+  <p class="small muted">La información sobre tránsito y licencias de esta app proviene de estas fuentes públicas. Ante cualquier diferencia, vale lo que diga la fuente oficial.</p>
+  <ul class="small">
+  <li><a href="https://mejoresconductores.conaset.cl/" target="_blank" rel="noopener">CONASET – Mejores Conductores</a> (formato del examen y material de estudio)</li>
+  <li><a href="https://mejoresconductores.conaset.cl/FileManager/MaterialDeEstudio/" target="_blank" rel="noopener">CONASET – Libro del Nuevo Conductor clase B</a></li>
+  <li><a href="${LEY.web}" target="_blank" rel="noopener">Biblioteca del Congreso Nacional – Ley N° 18.290 de Tránsito</a></li>
+  <li><a href="https://www.chileatiende.gob.cl/fichas/24065-licencia-de-conducir-no-profesional-clase-b" target="_blank" rel="noopener">ChileAtiende – Licencia de conducir clase B</a> (requisitos y trámite)</li>
+  </ul></div>`;
+  html+=`<p class="small muted" style="text-align:center">Banco de ${Q.length} preguntas de práctica basado en el cuestionario público clase B de la Municipalidad de Puente Alto. App independiente: no representa a ninguna entidad pública.</p><footer style="text-align:center;font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:18px;padding-top:14px">Creado por <b style="color:var(--ink)">Christian Muñoz</b></footer>`;
   app.innerHTML=html;
   document.getElementById('go').onclick=()=>{if(!store.cur||confirmNew())newTest()};
   const c=document.getElementById('cont');if(c)c.onclick=()=>{S=store.cur;renderQ()};
